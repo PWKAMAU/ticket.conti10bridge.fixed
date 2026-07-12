@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Login | Nakuru Business Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/vercel-admin.css">
+</head>
+<body class="admin-auth-page">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <a class="brand" href="/" aria-label="Return to event website">
+        <img src="assets/images/istores-logo.png" alt="iStores logo">
+        <span><strong>Nakuru Business Connect</strong><small>Administration portal</small></span>
+      </a>
+      <div class="auth-heading">
+        <p class="eyebrow">Secure access</p>
+        <h1>Welcome back</h1>
+        <p>Sign in to review registrations, verify payments and manage event access.</p>
+      </div>
+      <form id="admin-login-form" class="auth-form" novalidate>
+        <label>Email address<input id="email" name="email" type="email" autocomplete="username" required></label>
+        <label>Password
+          <span class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" id="toggle-password" aria-label="Show password">Show</button></span>
+        </label>
+        <div id="login-message" class="form-message" role="alert" hidden></div>
+        <button id="login-button" class="button button-gold" type="submit">Sign in securely</button>
+      </form>
+      <p class="auth-footnote">Authorized Conti10 Bridge administrators only.</p>
+    </section>
+    <aside class="auth-visual">
+      <div><p class="eyebrow light">iStores × Conti10 Bridge Events</p><h2>Manage every booking from one professional workspace.</h2><ul><li>Verify M-Pesa submissions</li><li>Approve or reject bookings</li><li>Track check-ins and revenue</li><li>Export attendee records</li></ul></div>
+    </aside>
+  </main>
+  <script src="assets/js/app-paths.js"></script>
+  <script src="assets/js/admin-login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "Nakuru Business Connect Tickets",
+  "short_name": "NBC Tickets",
+  "description": "Registration, booking status and ticket access for Nakuru Business Connect.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {"src":"assets/images/istores-logo.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"assets/images/istores-logo.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

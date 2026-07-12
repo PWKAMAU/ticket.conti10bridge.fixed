@@ -1,0 +1,107 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund --ignore-scripts",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/AdminLogin.html",
+      "destination": "/AdminLogin",
+      "permanent": true
+    },
+    {
+      "source": "/AdminDashboard.html",
+      "destination": "/AdminDashboard",
+      "permanent": true
+    },
+    {
+      "source": "/GatePass.html",
+      "destination": "/GatePass",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/AdminLogin",
+      "destination": "/AdminLogin/index.html"
+    },
+    {
+      "source": "/AdminLogin/",
+      "destination": "/AdminLogin/index.html"
+    },
+    {
+      "source": "/AdminDashboard",
+      "destination": "/AdminDashboard/index.html"
+    },
+    {
+      "source": "/AdminDashboard/",
+      "destination": "/AdminDashboard/index.html"
+    },
+    {
+      "source": "/GatePass",
+      "destination": "/GatePass/index.html"
+    },
+    {
+      "source": "/GatePass/",
+      "destination": "/GatePass/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/AdminLogin",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/AdminDashboard",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/GatePass",
+      "headers": [
+        { "key": "Content-Type", "value": "text/html; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    },
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}

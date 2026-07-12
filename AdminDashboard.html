@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Dashboard | Nakuru Business Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/vercel-admin.css">
+</head>
+<body class="dashboard-page">
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="/AdminDashboard" class="sidebar-brand"><span class="sidebar-logos"><img src="assets/images/istores-logo.png" alt="iStores"><img src="assets/images/conti10-logo.png" alt="Conti10 Bridge Group"></span><span><strong>NBC Tickets</strong><small>Admin workspace</small></span></a>
+      <nav><button class="nav-link active" data-section="overview">Overview</button><button class="nav-link" data-section="bookings">Registrations</button><a class="nav-link" href="/" target="_blank">View public site</a></nav>
+      <div class="sidebar-account"><span id="admin-email">Administrator</span><button id="logout-button">Sign out</button></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <main class="dashboard-main">
+      <header class="topbar"><button class="menu-button" id="menu-button" aria-label="Open menu">☰</button><div><p class="eyebrow">Nakuru Business Connect</p><h1>Event dashboard</h1></div><div class="topbar-actions"><button class="button button-outline" id="refresh-button">Refresh</button><a class="button button-gold" href="/api/admin-export">Export CSV</a></div></header>
+      <div id="dashboard-alert" class="dashboard-alert" hidden></div>
+      <section id="overview-section" class="dashboard-section">
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total registrations</span><strong id="stat-total">—</strong><small>All submitted bookings</small></article>
+          <article class="stat-card"><span>Pending review</span><strong id="stat-pending">—</strong><small>Awaiting payment confirmation</small></article>
+          <article class="stat-card"><span>Approved</span><strong id="stat-approved">—</strong><small>Granted event access</small></article>
+          <article class="stat-card"><span>Checked in</span><strong id="stat-checked-in">—</strong><small>Arrived at the venue</small></article>
+          <article class="stat-card wide"><span>Confirmed revenue</span><strong id="stat-revenue">—</strong><small>Approved and checked-in bookings</small></article>
+        </div>
+        <section class="panel"><div class="panel-heading"><div><p class="eyebrow">Activity</p><h2>Recent registrations</h2></div></div><div id="activity-chart" class="activity-chart"></div></section>
+      </section>
+      <section id="bookings-section" class="dashboard-section">
+        <section class="panel">
+          <div class="panel-heading bookings-heading"><div><p class="eyebrow">Attendee management</p><h2>Registrations</h2></div><div class="filters"><input id="search-input" type="search" placeholder="Search name, phone, email or reference"><select id="status-filter"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="checked_in">Checked in</option></select><button class="button button-dark" id="search-button">Search</button></div></div>
+          <div id="bookings-loading" class="loading-state">Loading registrations…</div>
+          <div id="bookings-list" class="bookings-list"></div>
+          <div class="pagination"><button id="previous-page">Previous</button><span id="page-label">Page 1</span><button id="next-page">Next</button></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <dialog id="booking-dialog" class="booking-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div id="dialog-content"></div></dialog>
+  <dialog id="email-dialog" class="email-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form><div class="email-dialog-grid"><section class="email-editor"><p class="eyebrow">Approval confirmation</p><h2>Review email before sending</h2><label>Subject<input id="email-subject" maxlength="180"></label><label>Message<textarea id="email-message" maxlength="1200"></textarea></label><p class="editor-note">Applicant and event details are added automatically. The QR code is generated securely when you send.</p><div class="dialog-actions"><button id="refresh-preview" class="button button-outline">Refresh preview</button><button id="confirm-approve-send" class="button button-gold">Approve &amp; send email</button></div></section><section class="email-preview-shell"><div class="preview-label">Live email preview</div><iframe id="email-preview-frame" title="Confirmation email preview"></iframe></section></div></dialog>
+  <script src="assets/js/app-paths.js"></script>
+  <script src="assets/js/admin-dashboard.js" defer></script>
+</body>
+</html>
